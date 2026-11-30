@@ -20,16 +20,23 @@
 ## nixpkgs (`CanonicalNixpkgsRev`): each attribute evaluates there, and each
 ## `executablePath` exists in its output in cache.nixos.org's NAR listing, or
 ## -- for unfree packages the cache does not carry -- is the package's
-## `meta.mainProgram` under `bin/`. A canonical package whose Home Manager
-## counterpart comes from another flake (llm-agents' amp, cursor-agent, grok,
-## muse-code; antigravity-nix; reprobuild and runquota) has no nixpkgs
-## attribute to name and is not contributed here.
+## `meta.mainProgram` under `bin/`. A canonical package that the pinned
+## nixpkgs does not carry (grok, muse-code and the other coding agents of
+## llm-agents; reprobuild and runquota) has no attribute to name and is not
+## contributed here, even where a consumer realizes it from another flake. An
+## activity package of zah/dotfiles that the pinned nixpkgs carries is
+## contributed whatever source that consumer maps it to (GNM-AREQ4): `amp` is
+## `amp-cli` here, though the dotfiles map it to another flake. nixpkgs'
+## `amp` attribute is a different program (the amp.rs text editor) and is not
+## this package. `llm` is not contributed: nixpkgs builds it as a Python
+## environment named `python3` (see its interface).
 
 import repro_project_dsl
 import repro_dsl_stdlib/nixpkgs_pin
 # The owning interfaces, registered in direct recipe extraction too (the CLI
 # otherwise sees only host stubs for them).
 import "../reprobuild-packages/packages/interfaces/age/repro" as ageInterface
+import "../reprobuild-llm-agent-packages/packages/interfaces/amp/repro" as ampInterface
 import "../reprobuild-packages/packages/interfaces/asciinema/repro" as asciinemaInterface
 import repro_dsl_stdlib/packages/attic_client as atticClientInterface
 import "../reprobuild-packages/packages/interfaces/awscli/repro" as awscliInterface
@@ -267,6 +274,13 @@ provisioningFor "age":
   interfaceFingerprint "a6c791c8967221fe4c4cca4b8f157b05c46070b0382117a7840693beba206de7"
   contributor "github:metacraft-labs/reprobuild-nix-packages"
   nixPackage "nixpkgs#age", executablePath = "bin/age",
+    nixpkgsRev = CanonicalNixpkgsRev,
+    nixpkgsNarHash = CanonicalNixpkgsNarHash
+
+provisioningFor "amp":
+  interfaceFingerprint "b0852ba84c78589d0c5ba2d51d3da31b461431a3ec66200c66359df5d13fbbf7"
+  contributor "github:metacraft-labs/reprobuild-nix-packages"
+  nixPackage "nixpkgs#amp-cli", executablePath = "bin/amp",
     nixpkgsRev = CanonicalNixpkgsRev,
     nixpkgsNarHash = CanonicalNixpkgsNarHash
 
@@ -1873,7 +1887,7 @@ provisioningFor "nil":
     nixpkgsNarHash = CanonicalNixpkgsNarHash
 
 provisioningFor "nim":
-  interfaceFingerprint "98c73af5d1bbaa96d4647a6f681766297f0826c560418450bf7332022f6a00cb"
+  interfaceFingerprint "cc22a821d40c1d2e3121eff98c7e16ec8b1f5a3f29fbeb157883d3877412fc3d"
   contributor "github:metacraft-labs/reprobuild-nix-packages"
   nixPackage "nixpkgs#nim", executablePath = "bin/nim",
     nixpkgsRev = CanonicalNixpkgsRev,

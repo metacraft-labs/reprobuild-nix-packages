@@ -19,7 +19,7 @@ const
     ## reads this file from the revision of this repository it pins.
   UpdateEnvVar = "REPRO_UPDATE_CONTRIBUTION_RECORDS"
     ## `just update-contribution-records` sets it to rewrite the file.
-  CatalogSize = 233
+  CatalogSize = 234
     ## The contributions `repro.nim` declares: the five realizations the
     ## catalog started with (bash, busybox, cmake, llvm, patchelf) and the
     ## packages zah/dotfiles' Home Manager configurations install (GM8 of the
