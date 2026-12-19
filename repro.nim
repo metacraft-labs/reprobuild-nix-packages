@@ -1887,7 +1887,7 @@ provisioningFor "nil":
     nixpkgsNarHash = CanonicalNixpkgsNarHash
 
 provisioningFor "nim":
-  interfaceFingerprint "cc22a821d40c1d2e3121eff98c7e16ec8b1f5a3f29fbeb157883d3877412fc3d"
+  interfaceFingerprint "f091d9ebdaa1a2ceb197fa3a25f1038984759a456b0817d4b0be5795ca465cde"
   contributor "github:metacraft-labs/reprobuild-nix-packages"
   nixPackage "nixpkgs#nim", executablePath = "bin/nim",
     nixpkgsRev = CanonicalNixpkgsRev,
