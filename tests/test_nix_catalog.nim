@@ -6,6 +6,7 @@ import repro_project_dsl
 import repro_dsl_stdlib/nixpkgs_pin
 import repro_dsl_stdlib/packages/bash as bashInterface
 import repro_dsl_stdlib/packages/cmake as cmakeInterface
+import repro_dsl_stdlib/packages/uv as uvInterface
 import packages/interfaces/busybox/repro as busyboxInterface
 import packages/interfaces/llvm/repro as llvmInterface
 import packages/interfaces/patchelf/repro as patchelfInterface
@@ -19,7 +20,7 @@ const
     ## reads this file from the revision of this repository it pins.
   UpdateEnvVar = "REPRO_UPDATE_CONTRIBUTION_RECORDS"
     ## `just update-contribution-records` sets it to rewrite the file.
-  CatalogSize = 234
+  CatalogSize = 235
     ## The contributions `repro.nim` declares: the five realizations the
     ## catalog started with (bash, busybox, cmake, llvm, patchelf) and the
     ## packages zah/dotfiles' Home Manager configurations install (GM8 of the
@@ -56,6 +57,24 @@ suite "Nix provisioning contribution catalog":
     check realizations[0].executablePath == "bin/pwsh"
     check realizations[0].nixpkgsRev == CanonicalNixpkgsRev
     check realizations[0].nixpkgsNarHash == CanonicalNixpkgsNarHash
+
+  test "uv is nixpkgs' uv, against the stdlib uv interface":
+    # prek (contributed here) runs Python hooks with the first uv on PATH and
+    # otherwise downloads astral's generic dynamically linked build, which
+    # cannot run on NixOS. A profile that selects `uv` next to `prek` gets it
+    # on PATH only if this catalog realizes it.
+    let contributions = registeredProvisioningContributions()
+    let uv = contributions.filterIt(it.targetPackage == "uv")
+    require uv.len == 1
+    let packages = registeredPackages()
+    let interfaces = packages.filterIt(it.packageName == "uv")
+    require interfaces.len == 1
+    check uv[0].targetInterfaceFingerprint ==
+      canonicalPackageInterfaceFingerprint(interfaces[0], packages)
+    require uv[0].nixProvisioning.len == 1
+    check uv[0].nixProvisioning[0].selector == "nixpkgs#uv"
+    check uv[0].nixProvisioning[0].executablePath == "bin/uv"
+    check uv[0].nixProvisioning[0].nixpkgsRev == CanonicalNixpkgsRev
 
   test "publishes pinned contributions without redefining packages":
     let contributions = registeredProvisioningContributions()
