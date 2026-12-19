@@ -243,6 +243,7 @@ import "../reprobuild-packages/packages/interfaces/trace-cmd/repro" as traceCmdI
 import "../reprobuild-packages/packages/interfaces/transmission/repro" as transmissionInterface
 import repro_dsl_stdlib/packages/tree_sitter as treeSitterInterface
 import "../reprobuild-packages/packages/interfaces/util-linux/repro" as utilLinuxInterface
+import repro_dsl_stdlib/packages/uv as uvInterface
 import "../reprobuild-packages/packages/interfaces/valgrind/repro" as valgrindInterface
 import "../reprobuild-packages/packages/interfaces/viber/repro" as viberInterface
 import repro_dsl_stdlib/packages/vim as vimInterface
@@ -1723,6 +1724,13 @@ provisioningFor "util-linux":
   interfaceFingerprint "53475a740ad58ef69d753bf4452f28a8bc7ff28eef58a34267ecbbee8fd07595"
   contributor "github:metacraft-labs/reprobuild-nix-packages"
   nixPackage "nixpkgs#util-linux", executablePath = "bin/lsblk",
+    nixpkgsRev = CanonicalNixpkgsRev,
+    nixpkgsNarHash = CanonicalNixpkgsNarHash
+
+provisioningFor "uv":
+  interfaceFingerprint "ee3917ef99c6b17e54aeefe13752bcae80db2bb27cd746c9400e7bef7255ba44"
+  contributor "github:metacraft-labs/reprobuild-nix-packages"
+  nixPackage "nixpkgs#uv", executablePath = "bin/uv",
     nixpkgsRev = CanonicalNixpkgsRev,
     nixpkgsNarHash = CanonicalNixpkgsNarHash
 
