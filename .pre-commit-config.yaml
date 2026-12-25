@@ -1,20 +1,19 @@
 # THE MCL STANDARD HOOK SET (`mcl-standard-hooks`), portable committed form,
 # COMPLETE.
 #
-# Required by name in
-# metacraft-dev-guidelines/policies/repo-requirements.md §4: "a repo opts in by
-# naming the set, not by enumerating hooks". §4.1 gives two adoption forms and
-# says which one is ours: a repo that consumes the devops-modules flake imports
-# `nixos-modules.modules.flake.git-hooks`; anything else -- and every Windows
-# developer -- copies the block from devops-modules'
+# Every repository must adopt the set whole, by its name, rather than choosing
+# hooks one by one, in one of two forms. A repo that consumes the devops-modules
+# flake imports `nixos-modules.modules.flake.git-hooks`; anything else -- and
+# every Windows developer -- copies the block from devops-modules'
 # `git-hooks/mcl-standard-hooks.yaml` into a committed
-# `.pre-commit-config.yaml` and pins `rev:` to a devops-modules sha.
+# `.pre-commit-config.yaml` and pins `rev:` to a devops-modules sha. This repo
+# uses the second form.
 #
-# THIS REPO HAS NO `flake.nix`, AND THAT IS NOT THE DEFECT. §4.1: "A repo that
-# is deliberately flake-free for Windows support is not defective; its fix is a
-# committed config, not a new flake." The defect was having no hooks at all -- a
-# `/nix/store` symlink produces nothing on Windows and nothing outside the
-# devShell, and this repo did not even have one of those.
+# THIS REPO HAS NO `flake.nix`, AND THAT IS NOT THE DEFECT. Staying without a
+# flake keeps it usable on Windows, so its hooks come from this committed file
+# rather than from a flake added for them. The defect was having no hooks at
+# all -- a `/nix/store` symlink produces nothing on Windows and nothing outside
+# the devShell, and this repo did not even have one of those.
 #
 # Install:  prek install --install-hooks     (or: pre-commit install)
 # Run:      prek run --all-files
