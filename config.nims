@@ -16,12 +16,22 @@ proc addDependencyPath(envName, siblingName: string) =
     let configured = getEnv(envName)
     if configured.len > 0: configured
     else: ".." / siblingName
-  if dirExists(root / "src"):
-    switch("path", root / "src")
+  let sourcePath =
+    if dirExists(root / "src"): root / "src"
+    else: root
+  if dirExists(sourcePath):
+    switch("path", sourcePath)
 
 addDependencyPath("SHM_QUEUE_SRC", "nim-shm-queue")
 addDependencyPath("SHM_GSET_SRC", "nim-shm-gset")
 addDependencyPath("STACKABLE_HOOKS_SRC", "nim-stackable-hooks")
+# reprobuild's DSL imports `clispec/[model, dsl]`, so every recipe needs
+# nim-cli-spec; confutils (`confutils/clispec_config`) is imported by
+# reprobuild's `repro_cli_support`. Same variables and siblings as reprobuild's
+# own config.nims; confutils is rooted at its checkout, with no `src/`.
+addDependencyPath("REPRO_TEST_ADAPTERS_SRC", "reprobuild-test-adapters")
+addDependencyPath("CLI_SPEC_SRC", "nim-cli-spec")
+addDependencyPath("CONFUTILS_SRC", "nim-confutils")
 
 let packagesRoot = block:
   let configured = getEnv("REPROBUILD_PACKAGES_ROOT")
@@ -42,6 +52,12 @@ if fileExists(blake3Headers / "blake3.h") and
   switch("passC", "-DREPRO_VENDORED_HASH")
   switch("passC", "-I" & blake3Headers)
   switch("passC", "-I" & xxhashHeaders)
+
+# Reprobuild's project DSL compiles its thin mode unless a mode is defined
+# (repro_project_dsl/mode). This repository's tests and tools evaluate
+# recipes in process, so they need the full DSL. The engine's provider and
+# interface compiles define their own mode, which takes precedence.
+switch("define", "reproEvalMode")
 
 ## Worktree-local nimcache: every Nim compile inside this checkout keeps its
 ## intermediate files (its nimcache) INSIDE this checkout.
